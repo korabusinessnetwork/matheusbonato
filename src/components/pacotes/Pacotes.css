@@ -292,6 +292,17 @@
     padding-inline: 0;
     scroll-padding-inline: 0;
   }
+
+  /* Cartão enxuto: em monitor baixo ele cabe inteiro na tela, do nome ao
+     botão, sem rolar no meio da comparação. */
+  .pacote {
+    gap: var(--e-4);
+    padding: var(--e-5) var(--e-5) var(--e-4);
+  }
+
+  .pacote__itens {
+    gap: var(--e-2);
+  }
 }
 
 @media (min-width: 68rem) {
@@ -461,5 +472,45 @@
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: var(--e-7);
+  }
+}
+
+/* Monitor baixo: o cartão inteiro, do nome ao botão "Quero este", cabe na
+   tela de uma vez, para comparar os pacotes sem rolar no meio. */
+@media (min-width: 46rem) and (max-height: 50rem) {
+  .pacote {
+    gap: var(--e-3);
+    padding: var(--e-4) var(--e-4) var(--e-4);
+  }
+
+  .pacote__numero {
+    margin-bottom: var(--e-1);
+  }
+
+  .pacote__nome {
+    margin-bottom: var(--e-1);
+  }
+
+  .pacote__para,
+  .pacote__preco,
+  .pacote__itens {
+    padding-top: var(--e-3);
+  }
+
+  .pacote__para-rotulo {
+    margin-bottom: var(--e-1);
+  }
+
+  .pacote__preco-valor {
+    font-size: var(--t-subtitulo);
+    margin-block: 0;
+  }
+
+  .pacote__itens {
+    gap: var(--e-1);
+  }
+
+  .pacote__item {
+    line-height: 1.4;
   }
 }

@@ -36,8 +36,11 @@ sem tocar em componente nenhum.
   Fallback real: `Iowan Old Style, Georgia, Times New Roman, serif`. A página foi
   verificada com a fonte externa bloqueada e continua legível e bem proporcionada.
 - **Texto**: `Inter`, corpo, rótulos, botões. Fallback: pilha de sistema.
-- **Escala fluida** (`clamp`): o mesmo token serve celular e desktop, sem
-  breakpoint de tipografia.
+- **Escala fluida** (`clamp` com `min()` de largura e altura): o mesmo token
+  serve celular e desktop, e em monitor baixo (1024x768, notebook 1366x768,
+  uns 600px úteis) o título encolhe pela altura. Abaixo de 800px de altura,
+  topo, aberturas de seção e cartões de pacote entram num modo compacto
+  (`max-height: 50rem`) para o botão principal e o cartão inteiro caberem na tela.
 - Rótulo de campo e etiqueta de seção: versalete com `--letra-etiqueta` (0.14em),
   em `--t-micro` (13px). **Texto corrido nunca desce de `--t-pequeno` (14px)**:
   dica de campo, aviso, legenda e rodapé incluídos.

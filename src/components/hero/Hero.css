@@ -144,3 +144,28 @@
     justify-self: end;
   }
 }
+
+/* Monitor baixo (notebook, 1024x768, 1366x768): sobram uns 600px depois das
+   barras do navegador e do Windows. O topo aperta para o botão principal
+   caber na primeira tela. */
+@media (min-width: 40rem) and (max-height: 50rem) {
+  .hero__etiqueta {
+    margin-bottom: var(--e-4);
+  }
+
+  .hero__titulo {
+    margin-bottom: var(--e-4);
+  }
+
+  .hero__base {
+    padding-top: var(--e-4);
+  }
+
+  .hero__fala {
+    gap: var(--e-4);
+  }
+
+  .hero__subtitulo {
+    font-size: var(--t-corpo);
+  }
+}

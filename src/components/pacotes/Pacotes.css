@@ -272,8 +272,13 @@
   scroll-padding-inline: var(--margem-lateral);
   margin-inline: calc(-1 * var(--margem-lateral));
   padding-inline: var(--margem-lateral);
-  padding-bottom: var(--e-3);
-  scrollbar-width: thin;
+  /* Sem barra de rolagem: no Windows ela aparecia grossa e cinza embaixo da
+     fila. Setas (mouse) e arrasto (dedo) continuam rolando normalmente. */
+  scrollbar-width: none;
+}
+
+.pacotes::-webkit-scrollbar {
+  display: none;
 }
 
 .pacote {
@@ -520,13 +525,16 @@
    inclui à direita. O cartão fica com metade da altura e cabe inteiro na
    tela mesmo com o Windows em 125% (uns 480px úteis). */
 @media (min-width: 46rem) and (max-height: 50rem) {
+  /* Um cartão por vez, na largura toda. A ponta cortada do próximo virava
+     uma lasca escura com texto pela metade; quem mostra que há mais são as
+     setas e o "1 de 3". */
   .pacotes {
-    grid-auto-columns: 86%;
+    grid-auto-columns: 100%;
   }
 
   .pacote {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
     grid-template-areas:
       'cabeca para'
       'preco  itens'
@@ -566,4 +574,10 @@
     grid-area: botao;
     align-self: end;
   }
+}
+
+/* No cartão escuro o tracinho dos itens usava a tinta a 20% e sumia no
+   fundo; ali o neutro é o papel. */
+.pacote--destaque .pacote__item::before {
+  background: color-mix(in srgb, var(--cor-papel) 35%, transparent);
 }

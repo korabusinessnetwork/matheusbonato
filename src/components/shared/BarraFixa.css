@@ -22,3 +22,12 @@
     display: none;
   }
 }
+
+/* Computador com tela estreita (monitor pequeno ou Windows em 125%): a barra
+   do celular comeria o fim da tela, e quem usa mouse tem o botão de pedido
+   no cabeçalho (Cabecalho.css). A barra fica só para o toque. */
+@media (hover: hover) and (pointer: fine) {
+  .barra-fixa {
+    display: none;
+  }
+}

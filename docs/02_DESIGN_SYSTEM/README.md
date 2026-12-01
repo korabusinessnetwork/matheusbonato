@@ -14,18 +14,18 @@ A página deve parecer feita por um estúdio de design, porque o produto vendido
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--cor-papel` | `#23272B` | Fundo base, cinza grafite |
-| `--cor-papel-2` | `#2B3035` | Faixa alternada (Método, Dúvidas) |
-| `--cor-tinta` | `#EEF1EC` | Texto e superfície clara (Garantia, rodapé) |
+| `--cor-papel` | `#F6F6F3` | Fundo base, branco quente |
+| `--cor-papel-2` | `#EBEBE6` | Faixa alternada (Método, Dúvidas) |
+| `--cor-tinta` | `#111318` | Texto e superfície invertida (Garantia, rodapé) |
 | `--cor-tinta-78/65/20/12` | tinta com alfa | Texto secundário, apoio, bordas, fios |
 | papel com alfa | `color-mix(in srgb, var(--cor-papel) N%, transparent)` | Texto e fios sobre superfície invertida |
-| `--cor-acento` | `#B8F14A` | **Só o que converte**: CTA, números, ênfase |
+| `--cor-acento` | `#2B44F0` | **Só o que converte**: CTA, números, ênfase |
 
 **Regra do acento**: se ele estiver em toda parte, não chama atenção em lugar
-nenhum. O vermelhão marca o caminho da conversão e nada mais.
+nenhum. O azul marca o caminho da conversão e nada mais.
 
-Contraste: tinta sobre papel ≈ 13.2:1; acento sobre papel ≈ 11.3:1. Ambos
-passam WCAG AAA. Os tokens são nomeados por papel, não por valor: `papel` é
+Contraste: tinta sobre papel ≈ 17.2:1 (AAA); texto do botão (papel sobre
+acento) ≈ 6.1:1 e texto de apoio (tinta-65) ≈ 5.4:1 no pior fundo, ambos AA. Os tokens são nomeados por papel, não por valor: `papel` é
 sempre superfície e `tinta` é sempre o oposto dela, então quem inverte a
 polaridade (rodapé, cartão em destaque, seção da garantia) continua correto
 sem tocar em componente nenhum.

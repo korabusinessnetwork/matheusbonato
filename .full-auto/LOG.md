@@ -8,3 +8,4 @@
 - T09: botão do WhatsApp do rodapé logo abaixo da frase.
 - T10: npm run validar verde (37 testes, build limpo); menu numa linha só de 960 a 1200px (corrigido na verificação).
 - T11: provador com 5 paletas e 5 tipografias aplicadas ao site real; valores em docs/02_DESIGN_SYSTEM/opcoes-de-identidade.md.
+- Pedido extra: paleta D (Branco e azul elétrico) aplicada, com erro e sucesso escurecidos para fundo claro, favicon, cor da barra do navegador e imagem de compartilhamento refeitos; print real do casacoffeecolab.com.br em Provas; corrigido o resumo do plano próprio que não sumia no celular.

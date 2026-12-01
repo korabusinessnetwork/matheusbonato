@@ -157,11 +157,22 @@
   .destaque__prints {
     grid-template-columns: 1fr 1fr;
   }
+
+  /* Projeto com um print só: texto e print dividem a linha, o print no
+     mesmo tamanho dos prints dos outros projetos. */
+  .destaque--um-print {
+    grid-template-columns: minmax(16rem, 1fr) 1.2fr;
+  }
+
+  .destaque--um-print .destaque__prints {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (min-width: 60rem) {
+  /* Quantos couberem por linha, sem sobrar coluna vazia. */
   .projetos {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
     column-gap: var(--e-7);
   }
 

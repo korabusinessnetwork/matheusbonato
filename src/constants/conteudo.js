@@ -250,6 +250,14 @@ export const PROVAS = {
       tipo: 'Operação e marca',
       texto:
         'Projeto de operação e presença digital de cafeteria, do sistema interno à forma como a marca se apresenta pra quem chega.',
+      imagens: [
+        {
+          src: '/provas/casa-coffee-colab.jpg',
+          alt: 'Página inicial do Casa Coffee Colab, com foto do salão e o título Slow coffee. Good food. Better days.',
+          legenda: 'O site da cafeteria, no ar em casacoffeecolab.com.br',
+          endereco: 'casacoffeecolab.com.br',
+        },
+      ],
     },
     {
       nome: 'Atmosfera Viral',

@@ -1,7 +1,7 @@
 # Opções de identidade (rodada de layout v2, 01/12/2026)
 
-Propostas para o dono escolher. Nenhuma está aplicada: o site segue com Grafite e
-lima + Instrument Serif e Inter. Para trocar, mude só `src/styles/tokens.css` (e o
+Escolha do dono em 01/12/2026: **paleta D (Branco e azul elétrico) com a
+tipografia 1 (Instrument Serif e Inter)**, já aplicada. As demais ficam como referência. Para trocar, mude só `src/styles/tokens.css` (e o
 link de fontes no `index.html`). As capturas de cada opção aplicada ao site estão
 no provador publicado junto da rodada.
 

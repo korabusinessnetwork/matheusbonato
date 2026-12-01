@@ -7,18 +7,20 @@
 
 :root {
   /* ── Cor ─────────────────────────────────────────────────────────────── */
-  --cor-papel: #23272b; /* fundo base, cinza grafite */
-  --cor-papel-2: #2e3439; /* faixa alternada, cartões — ΔE 6 do papel, e tinta-65 passa AA com folga em cima */
-  --cor-tinta: #eef1ec; /* texto principal / superfície invertida */
-  --cor-tinta-78: rgba(238, 241, 236, 0.78); /* texto secundário */
-  --cor-tinta-65: rgba(238, 241, 236, 0.65); /* texto de apoio, legendas; 55% era o mínimo AA, 65% lê sem esforço no celular */
-  --cor-tinta-20: rgba(238, 241, 236, 0.2); /* bordas de campo */
-  --cor-tinta-12: rgba(238, 241, 236, 0.12); /* fios do grid (hairlines) */
-  --cor-acento: #b8f14a; /* verde cítrico, só para o que converte */
-  --cor-acento-escuro: #96c92c; /* hover do CTA de acento */
-  --cor-acento-10: rgba(184, 241, 74, 0.1);
-  --cor-erro: #ff7a6b;
-  --cor-sucesso: #6fd79a;
+  /* Paleta D, "Branco e azul elétrico" (escolha do dono em 01/12/2026).
+     As outras opções estão em docs/02_DESIGN_SYSTEM/opcoes-de-identidade.md. */
+  --cor-papel: #f6f6f3; /* fundo base, branco quente */
+  --cor-papel-2: #ebebe6; /* faixa alternada, cartões */
+  --cor-tinta: #111318; /* texto principal / superfície invertida; 17,2:1 sobre o papel */
+  --cor-tinta-78: rgba(17, 19, 24, 0.78); /* texto secundário */
+  --cor-tinta-65: rgba(17, 19, 24, 0.65); /* texto de apoio, legendas; passa AA no papel e no papel-2 */
+  --cor-tinta-20: rgba(17, 19, 24, 0.2); /* bordas de campo */
+  --cor-tinta-12: rgba(17, 19, 24, 0.12); /* fios do grid (hairlines) */
+  --cor-acento: #2b44f0; /* azul elétrico, só para o que converte; texto do botão 6,1:1 */
+  --cor-acento-escuro: #1c31c4; /* hover do CTA de acento */
+  --cor-acento-10: rgba(43, 68, 240, 0.1);
+  --cor-erro: #c0362c; /* escurecido para ler sobre fundo claro */
+  --cor-sucesso: #1d7a45;
   /*
    * Precisa de papel ou tinta com transparência fora da escala acima? Use
    * color-mix(in srgb, var(--cor-papel) 75%, transparent). Nunca reescreva o

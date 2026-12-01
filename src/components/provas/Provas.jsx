@@ -39,7 +39,10 @@ export function Provas() {
       <AberturaSecao id="provas" titulo={PROVAS.titulo} texto={PROVAS.texto} />
 
       {comPrint.map((projeto) => (
-        <Revelar key={projeto.nome} className="destaque">
+        <Revelar
+          key={projeto.nome}
+          className={`destaque ${projeto.imagens.length === 1 ? 'destaque--um-print' : ''}`.trim()}
+        >
           <div className="destaque__texto">
             <span className="projeto__tipo">{projeto.tipo}</span>
             <h3 className="projeto__nome">{projeto.nome}</h3>

@@ -218,7 +218,9 @@
     gap: var(--e-4);
   }
 
-  .personalizado__itens {
+  /* Seletor composto de propósito: a regra base de .personalizado__itens vem
+     depois no arquivo e, com o mesmo peso, venceria esta. */
+  .personalizado .personalizado__itens {
     display: none;
   }
 

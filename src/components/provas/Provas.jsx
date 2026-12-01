@@ -3,17 +3,43 @@ import { Secao, AberturaSecao } from '../shared/Secao.jsx'
 import { Revelar } from '../shared/Revelar.jsx'
 import './Provas.css'
 
-/** Print dentro de uma moldura de navegador, com o endereço real em cima. */
+/**
+ * Print dentro de uma moldura de navegador, com o endereço real em cima.
+ * Com `url`, a barra inteira é um link que abre o site de verdade em outra
+ * aba: quem duvida do print confere na hora.
+ */
 function Print({ imagem }) {
+  const bolinhas = (
+    <span className="print__bolinhas" aria-hidden="true">
+      <i />
+      <i />
+      <i />
+    </span>
+  )
+
   return (
     <figure className="print">
       <div className="print__moldura">
-        <div className="print__barra" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <span className="print__endereco">{imagem.endereco}</span>
-        </div>
+        {imagem.url ? (
+          <a
+            className="print__barra print__barra--link"
+            href={imagem.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${PROVAS.abrirSite}: ${imagem.endereco}, abre em outra aba`}
+          >
+            {bolinhas}
+            <span className="print__endereco">{imagem.endereco}</span>
+            <span className="print__abrir" aria-hidden="true">
+              {PROVAS.abrirSite}
+            </span>
+          </a>
+        ) : (
+          <div className="print__barra">
+            {bolinhas}
+            <span className="print__endereco">{imagem.endereco}</span>
+          </div>
+        )}
         <img
           className="print__imagem"
           src={imagem.src}

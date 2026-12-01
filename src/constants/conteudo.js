@@ -230,12 +230,14 @@ export const PROVAS = {
           alt: 'Página de venda do Kora em kora.codes, com o título PDV, comandas, estoque e nota fiscal num sistema só',
           legenda: 'O site de venda, no ar em kora.codes',
           endereco: 'kora.codes',
+          url: 'https://kora.codes',
         },
         {
           src: '/provas/kora-pdv-demo.jpg',
           alt: 'Frente de caixa do Kora com cardápio em cartões e a comanda da mesa 12 aberta, pronta para cobrar com Pix',
           legenda: 'A frente de caixa, na demonstração pública (dados fictícios)',
           endereco: 'kora.codes/demo',
+          url: 'https://kora.codes/demo',
         },
       ],
     },
@@ -256,6 +258,7 @@ export const PROVAS = {
           alt: 'Página inicial do Casa Coffee Colab, com foto do salão e o título Slow coffee. Good food. Better days.',
           legenda: 'O site da cafeteria, no ar em casacoffeecolab.com.br',
           endereco: 'casacoffeecolab.com.br',
+          url: 'https://casacoffeecolab.com.br',
         },
       ],
     },
@@ -266,6 +269,8 @@ export const PROVAS = {
         'Marca de estética própria e distribuição de conteúdo. Aqui o desafio não é técnico, é fazer alguém parar de rolar a tela.',
     },
   ],
+  // Texto do botão na barra de endereço de cada print.
+  abrirSite: 'Abrir o site',
   cases: {
     titulo: 'Cases de cliente',
     // >>> TODO MATHEUS: quando tiver os prints e números, preencha a lista abaixo.

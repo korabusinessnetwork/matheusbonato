@@ -7,6 +7,7 @@ import { Revelar } from '../shared/Revelar.jsx'
 import { Botao } from '../shared/Botao.jsx'
 import { CampoTexto } from './CampoTexto.jsx'
 import { GrupoOpcoes } from './GrupoOpcoes.jsx'
+import { PreviaMensagem } from '../shared/PreviaMensagem.jsx'
 import './Pedido.css'
 
 export function Pedido({ pedido, erros, enviado, link, mudar, revisar }) {
@@ -61,17 +62,6 @@ export function Pedido({ pedido, erros, enviado, link, mudar, revisar }) {
             />
           </div>
 
-          <CampoTexto
-            nome="negocio"
-            rotulo="Seu negócio, @ ou site atual"
-            placeholder="@seuperfil ou seusite.com.br"
-            valor={pedido.negocio}
-            aoMudar={mudar}
-            erro={erros.negocio}
-            dica="Me ajuda a chegar na conversa já sabendo do que se trata."
-            maximo={LIMITE_NEGOCIO}
-          />
-
           <GrupoOpcoes
             nome="pacote"
             rotulo="O que você precisa"
@@ -92,36 +82,56 @@ export function Pedido({ pedido, erros, enviado, link, mudar, revisar }) {
             obrigatorio
           />
 
-          <div className="formulario__linha">
-            <GrupoOpcoes
-              nome="prazo"
-              rotulo="Para quando"
-              opcoes={PRAZOS}
-              valor={pedido.prazo}
-              aoMudar={mudar}
-              erro={erros.prazo}
-            />
+          <details className="formulario__mais">
+            <summary className="formulario__mais-resumo">
+              <span>{PEDIDO.maisDetalhes}</span>
+              <span className="formulario__mais-nota">{PEDIDO.maisDetalhesNota}</span>
+            </summary>
 
-            <GrupoOpcoes
-              nome="orcamento"
-              rotulo="Orçamento previsto"
-              opcoes={ORCAMENTOS}
-              valor={pedido.orcamento}
-              aoMudar={mudar}
-              erro={erros.orcamento}
-            />
-          </div>
+            <div className="formulario__mais-campos">
+              <CampoTexto
+                nome="negocio"
+                rotulo="Seu negócio, @ ou site atual"
+                placeholder="@seuperfil ou seusite.com.br"
+                valor={pedido.negocio}
+                aoMudar={mudar}
+                erro={erros.negocio}
+                dica="Me ajuda a chegar na conversa já sabendo do que se trata."
+                maximo={LIMITE_NEGOCIO}
+              />
 
-          <CampoTexto
-            nome="contexto"
-            rotulo="Me conta o projeto"
-            placeholder="O que você vende, para quem, e o que o site precisa resolver."
-            valor={pedido.contexto}
-            aoMudar={mudar}
-            erro={erros.contexto}
-            multilinha
-            maximo={LIMITE_CONTEXTO}
-          />
+              <div className="formulario__linha">
+                <GrupoOpcoes
+                  nome="prazo"
+                  rotulo="Para quando"
+                  opcoes={PRAZOS}
+                  valor={pedido.prazo}
+                  aoMudar={mudar}
+                  erro={erros.prazo}
+                />
+
+                <GrupoOpcoes
+                  nome="orcamento"
+                  rotulo="Orçamento previsto"
+                  opcoes={ORCAMENTOS}
+                  valor={pedido.orcamento}
+                  aoMudar={mudar}
+                  erro={erros.orcamento}
+                />
+              </div>
+
+              <CampoTexto
+                nome="contexto"
+                rotulo="Me conta o projeto"
+                placeholder="O que você vende, para quem, e o que o site precisa resolver."
+                valor={pedido.contexto}
+                aoMudar={mudar}
+                erro={erros.contexto}
+                multilinha
+                maximo={LIMITE_CONTEXTO}
+              />
+            </div>
+          </details>
 
           {/* Armadilha anti-robô: invisível e fora da navegação por teclado. */}
           <div className="formulario__armadilha" aria-hidden="true">
@@ -138,6 +148,15 @@ export function Pedido({ pedido, erros, enviado, link, mudar, revisar }) {
           </div>
 
           <div className="formulario__envio">
+            {/* Celular: a prévia fica recolhida logo acima do botão. No desktop
+                ela mora na coluna ao lado (pedido__previa) e esta some. */}
+            <details className="formulario__previa-celular">
+              <summary className="formulario__mais-resumo">
+                <span>{PEDIDO.previa.verNoCelular}</span>
+              </summary>
+              <PreviaMensagem pedido={pedido} rotulo={PEDIDO.previa.rotulo} />
+            </details>
+
             <Botao
               href={link}
               externo
@@ -171,6 +190,15 @@ export function Pedido({ pedido, erros, enviado, link, mudar, revisar }) {
             ) : null}
           </div>
         </form>
+
+        <div className="pedido__previa">
+          <PreviaMensagem
+            pedido={pedido}
+            rotulo={PEDIDO.previa.rotulo}
+            legenda={PEDIDO.previa.legenda}
+            aoVivo
+          />
+        </div>
       </Revelar>
     </Secao>
   )

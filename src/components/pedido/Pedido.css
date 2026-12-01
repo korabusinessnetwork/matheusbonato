@@ -9,7 +9,8 @@
 }
 
 .pedido__caixa {
-  max-width: 56rem;
+  display: grid;
+  gap: var(--e-7);
   border: var(--fio-forte);
   padding: clamp(1.25rem, 0.5rem + 3vw, 3rem);
   background: var(--cor-papel);
@@ -62,6 +63,87 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+/* ── Detalhes opcionais, recolhidos ─────────────────────────────────── */
+
+.formulario__mais {
+  border-top: var(--fio);
+  border-bottom: var(--fio);
+}
+
+.formulario__mais-resumo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  min-height: 3.25rem;
+  padding-block: var(--e-3);
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--t-corpo);
+  color: var(--cor-tinta);
+}
+
+.formulario__mais-resumo::-webkit-details-marker {
+  display: none;
+}
+
+.formulario__mais-resumo::after {
+  content: '+';
+  flex-shrink: 0;
+  font-size: var(--t-subtitulo);
+  line-height: 1;
+  color: var(--cor-acento);
+  transition: transform var(--d-rapida) var(--ease-padrao);
+}
+
+details[open] > .formulario__mais-resumo::after {
+  transform: rotate(45deg);
+}
+
+.formulario__mais-nota {
+  margin-left: auto;
+  font-size: var(--t-pequeno);
+  color: var(--cor-tinta-65);
+}
+
+.formulario__mais-campos {
+  display: grid;
+  gap: var(--e-6);
+  padding-block: var(--e-4) var(--e-5);
+}
+
+.formulario__previa-celular {
+  margin-bottom: var(--e-3);
+}
+
+.formulario__previa-celular .previa {
+  margin-bottom: var(--e-4);
+  max-width: none;
+}
+
+.pedido__previa {
+  display: none;
+}
+
+/* Desktop: formulário à esquerda, mensagem ao vivo à direita, presa na tela
+   enquanto a pessoa responde. */
+@media (min-width: 60rem) {
+  .pedido__caixa {
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+    align-items: start;
+  }
+
+  .pedido__previa {
+    display: block;
+    position: sticky;
+    top: calc(var(--altura-cabecalho) + var(--e-5));
+  }
+
+  .formulario__previa-celular {
+    display: none;
+  }
 }
 
 @media (min-width: 40rem) {

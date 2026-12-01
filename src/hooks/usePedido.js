@@ -67,7 +67,11 @@ export function usePedido() {
 
     if (!valido) {
       const primeiro = Object.keys(encontrados)[0]
-      document.getElementById(`campo-${primeiro}`)?.focus({ preventScroll: false })
+      const campo = document.getElementById(`campo-${primeiro}`)
+      // O campo pode estar dentro dos detalhes opcionais, que ficam recolhidos:
+      // abre antes de focar, senão o erro fica escondido.
+      campo?.closest('details')?.setAttribute('open', '')
+      campo?.focus({ preventScroll: false })
       return false
     }
 

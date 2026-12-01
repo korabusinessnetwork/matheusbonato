@@ -27,9 +27,16 @@ export function PreviaMensagem({ pedido, rotulo, legenda, aoVivo = false, classN
       <div className="previa__conversa" aria-live={aoVivo ? 'polite' : undefined}>
         <p className="previa__balao">
           {linhas.map((linha, indice) => (
-            <span key={indice} className={linha ? 'previa__linha' : 'previa__linha previa__linha--vazia'}>
+            <span
+              key={indice}
+              className={linha ? 'previa__linha' : 'previa__linha previa__linha--vazia'}
+            >
               {separarNegrito(linha).map((parte, posicao) =>
-                parte.negrito ? <strong key={posicao}>{parte.texto}</strong> : <span key={posicao}>{parte.texto}</span>,
+                parte.negrito ? (
+                  <strong key={posicao}>{parte.texto}</strong>
+                ) : (
+                  <span key={posicao}>{parte.texto}</span>
+                ),
               )}
             </span>
           ))}

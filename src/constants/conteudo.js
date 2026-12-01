@@ -341,6 +341,15 @@ export const PEDIDO = {
   // Urgência real, não fabricada. >>> TODO MATHEUS: mantenha só se for verdade.
   escassez:
     'Eu toco 3 projetos por vez pra não atrasar ninguém. Quando a fila enche, o próximo prazo já entra pro mês seguinte.',
+  // Os campos opcionais ficam recolhidos: quem tem pressa manda com quatro
+  // respostas, quem quer adiantar abre e completa.
+  maisDetalhes: 'Quer adiantar detalhes? Negócio, prazo, orçamento e projeto',
+  maisDetalhesNota: 'opcional',
+  previa: {
+    rotulo: 'Sua mensagem, montada ao vivo',
+    legenda: 'É exatamente isto que vai no WhatsApp. Você ainda pode editar antes de enviar.',
+    verNoCelular: 'Ver a mensagem antes de enviar',
+  },
   botao: 'Enviar pedido no WhatsApp',
   botaoCarregando: 'Abrindo o WhatsApp…',
   aviso:

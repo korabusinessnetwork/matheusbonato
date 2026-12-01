@@ -181,7 +181,13 @@ export const PACOTES_SECAO = {
   titulo: 'Escolha o que você precisa.',
   texto:
     'Escopo fechado, prazo fechado, preço a partir de. Clique no pacote e ele já vai preenchido no seu pedido, o valor final sai no diagnóstico, depois de eu entender o tamanho real do projeto.',
-  dicaDeslizar: 'Deslize para o lado e compare os três',
+  // Controles do carrossel de pacotes (aparece quando os três não cabem lado a lado).
+  carrossel: {
+    dica: 'Arraste para o lado ou use as setas',
+    anterior: 'Pacote anterior',
+    proximo: 'Próximo pacote',
+    posicao: (atual, total) => `${atual} de ${total}`,
+  },
   // Fica junto da oferta enquanto não houver case real (PROVAS.cases.lista vazia).
   primeiroCase: {
     etiqueta: 'Vagas de primeiro case',

@@ -3,16 +3,59 @@ import { Secao, AberturaSecao } from '../shared/Secao.jsx'
 import { Revelar } from '../shared/Revelar.jsx'
 import './Provas.css'
 
+/** Print dentro de uma moldura de navegador, com o endereço real em cima. */
+function Print({ imagem }) {
+  return (
+    <figure className="print">
+      <div className="print__moldura">
+        <div className="print__barra" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <span className="print__endereco">{imagem.endereco}</span>
+        </div>
+        <img
+          className="print__imagem"
+          src={imagem.src}
+          alt={imagem.alt}
+          width="1920"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption className="print__legenda">{imagem.legenda}</figcaption>
+    </figure>
+  )
+}
+
 export function Provas() {
+  const comPrint = PROVAS.projetos.filter((projeto) => projeto.imagens?.length)
+  const soTexto = PROVAS.projetos.filter((projeto) => !projeto.imagens?.length)
   const temCases = PROVAS.cases.lista.length > 0
 
   return (
     <Secao id="provas" numero={PROVAS.numero} etiqueta={PROVAS.etiqueta}>
       <AberturaSecao id="provas" titulo={PROVAS.titulo} texto={PROVAS.texto} />
 
+      {comPrint.map((projeto) => (
+        <Revelar key={projeto.nome} className="destaque">
+          <div className="destaque__texto">
+            <span className="projeto__tipo">{projeto.tipo}</span>
+            <h3 className="projeto__nome">{projeto.nome}</h3>
+            <p className="projeto__texto">{projeto.texto}</p>
+          </div>
+          <div className="destaque__prints">
+            {projeto.imagens.map((imagem) => (
+              <Print key={imagem.src} imagem={imagem} />
+            ))}
+          </div>
+        </Revelar>
+      ))}
+
       <ul className="projetos">
-        {PROVAS.projetos.map((projeto, indice) => (
-          <Revelar key={projeto.nome} como="li" className="projeto" atraso={indice % 2}>
+        {soTexto.map((projeto, indice) => (
+          <Revelar key={projeto.nome} como="li" className="projeto" atraso={indice % 3}>
             <div className="projeto__cabeca">
               <h3 className="projeto__nome">{projeto.nome}</h3>
               <span className="projeto__tipo">{projeto.tipo}</span>
@@ -22,10 +65,11 @@ export function Provas() {
         ))}
       </ul>
 
-      <Revelar className="cases">
-        <h3 className="cases__titulo">{PROVAS.cases.titulo}</h3>
-
-        {temCases ? (
+      {/* Sem case real, nada aparece aqui: o convite para virar o primeiro case
+          mora junto da oferta, na seção de pacotes. */}
+      {temCases ? (
+        <Revelar className="cases">
+          <h3 className="cases__titulo">{PROVAS.cases.titulo}</h3>
           <ul className="cases__lista">
             {PROVAS.cases.lista.map((caso) => (
               <li key={caso.cliente} className="caso">
@@ -35,10 +79,8 @@ export function Provas() {
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="cases__convite">{PROVAS.cases.convite}</p>
-        )}
-      </Revelar>
+        </Revelar>
+      ) : null}
     </Secao>
   )
 }

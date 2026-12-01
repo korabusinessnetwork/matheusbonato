@@ -1,4 +1,4 @@
-import { PACOTES_SECAO } from '../../constants/conteudo.js'
+import { PACOTES_SECAO, PROVAS } from '../../constants/conteudo.js'
 import { PACOTES, PACOTE_PERSONALIZADO, formatarPreco } from '../../constants/pacotes.js'
 import { Secao, AberturaSecao } from '../shared/Secao.jsx'
 import { Revelar } from '../shared/Revelar.jsx'
@@ -17,7 +17,11 @@ export function Pacotes({ pacoteEscolhido, aoEscolher }) {
     <Secao id="pacotes" numero={PACOTES_SECAO.numero} etiqueta={PACOTES_SECAO.etiqueta}>
       <AberturaSecao id="pacotes" titulo={PACOTES_SECAO.titulo} texto={PACOTES_SECAO.texto} />
 
-      <ul className="pacotes">
+      <p className="pacotes__dica" aria-hidden="true">
+        {PACOTES_SECAO.dicaDeslizar}
+      </p>
+
+      <ul className="pacotes" aria-label="Pacotes">
         {PACOTES.map((pacote, indice) => {
           const escolhido = pacoteEscolhido === pacote.id
           return (
@@ -106,6 +110,19 @@ export function Pacotes({ pacoteEscolhido, aoEscolher }) {
           <p className="personalizado__nota">{personalizado.nota}</p>
         </div>
       </Revelar>
+
+      {PROVAS.cases.lista.length === 0 ? (
+        <Revelar className="primeiro-case">
+          <div>
+            <span className="primeiro-case__etiqueta">{PACOTES_SECAO.primeiroCase.etiqueta}</span>
+            <h3 className="primeiro-case__titulo">{PACOTES_SECAO.primeiroCase.titulo}</h3>
+            <p className="primeiro-case__texto">{PACOTES_SECAO.primeiroCase.texto}</p>
+          </div>
+          <Botao href="#pedido" variante="secundario">
+            {PACOTES_SECAO.primeiroCase.botao}
+          </Botao>
+        </Revelar>
+      ) : null}
 
       <Revelar>
         <p className="pacotes__rodape">{PACOTES_SECAO.rodape}</p>

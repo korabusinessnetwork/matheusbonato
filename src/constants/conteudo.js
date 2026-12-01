@@ -181,6 +181,15 @@ export const PACOTES_SECAO = {
   titulo: 'Escolha o que você precisa.',
   texto:
     'Escopo fechado, prazo fechado, preço a partir de. Clique no pacote e ele já vai preenchido no seu pedido, o valor final sai no diagnóstico, depois de eu entender o tamanho real do projeto.',
+  dicaDeslizar: 'Deslize para o lado e compare os três',
+  // Fica junto da oferta enquanto não houver case real (PROVAS.cases.lista vazia).
+  primeiroCase: {
+    etiqueta: 'Vagas de primeiro case',
+    titulo: 'Quer ser um dos primeiros cases?',
+    texto:
+      'Estou documentando os primeiros cases com número, print e nome de cliente, não com depoimento genérico. Quem fecha agora entra nessa lista: entrega com prioridade e condição especial em troca do case documentado.',
+    botao: 'Quero entrar nessa lista',
+  },
   rodape:
     'Todos os pacotes incluem: domínio configurado, hospedagem rápida, versão mobile, duas rodadas de ajuste e o código sendo seu no fim.',
   // A saída para quem não se encaixa em nenhum dos três. Sem esta faixa, essa
@@ -213,6 +222,22 @@ export const PROVAS = {
       tipo: 'PDV e operação de restaurante',
       texto:
         'Ponto de venda com emissão fiscal brasileira, controle de estoque por unidade de medida, integração de pagamento e relatórios. Dinheiro real passando, fisco no meio do caminho.',
+      // Prints reais, tirados das páginas públicas em 01/12/2026. Projeto sem
+      // print fica só com texto: nunca tela inventada.
+      imagens: [
+        {
+          src: '/provas/kora-site.jpg',
+          alt: 'Página de venda do Kora em kora.codes, com o título PDV, comandas, estoque e nota fiscal num sistema só',
+          legenda: 'O site de venda, no ar em kora.codes',
+          endereco: 'kora.codes',
+        },
+        {
+          src: '/provas/kora-pdv-demo.jpg',
+          alt: 'Frente de caixa do Kora com cardápio em cartões e a comanda da mesa 12 aberta, pronta para cobrar com Pix',
+          legenda: 'A frente de caixa, na demonstração pública (dados fictícios)',
+          endereco: 'kora.codes/demo',
+        },
+      ],
     },
     {
       nome: 'Kora AI',
@@ -236,10 +261,10 @@ export const PROVAS = {
   cases: {
     titulo: 'Cases de cliente',
     // >>> TODO MATHEUS: quando tiver os prints e números, preencha a lista abaixo.
-    //     Formato: { cliente, resultado, detalhe }. Vazia = a UI mostra o convite honesto.
+    //     Formato: { cliente, resultado, detalhe }.
+    // Vazia = a seção de provas não mostra nada aqui e o convite de primeiro
+    // case aparece junto dos pacotes (PACOTES_SECAO.primeiroCase).
     lista: [],
-    convite:
-      'Estou montando esta seção com número, print e nome de cliente, não com depoimento genérico. Se você fechar comigo agora, entra nela: entrego com prioridade e combinamos condição especial em troca do case documentado.',
   },
 }
 

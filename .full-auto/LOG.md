@@ -6,5 +6,5 @@
 - T07: caixa tracejada saiu de Provas; convite "Quer ser um dos primeiros cases?" junto da oferta.
 - T08: campos opcionais recolhidos; prévia da mensagem ao vivo (coluna fixa no desktop, recolhida acima do botão no celular). Fluxo testado no navegador: validação, foco no erro, link do WhatsApp com os dados.
 - T09: botão do WhatsApp do rodapé logo abaixo da frase.
-- T10: npm run validar verde (39 testes, build limpo); menu numa linha só de 960 a 1200px (corrigido na verificação).
+- T10: npm run validar verde (37 testes, build limpo); menu numa linha só de 960 a 1200px (corrigido na verificação).
 - T11: provador com 5 paletas e 5 tipografias aplicadas ao site real; valores em docs/02_DESIGN_SYSTEM/opcoes-de-identidade.md.

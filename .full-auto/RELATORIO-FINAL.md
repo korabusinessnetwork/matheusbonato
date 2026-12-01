@@ -4,7 +4,7 @@
 
 **Números:** página no desktop de 12.192px para 10.870px; no celular de 16.165px para 14.218px, já contando os prints novos. Pacotes no celular de 3.581px para 2.284px.
 
-**Como rodar:** `npm install && npm run dev`. Validação: `npm run validar` (39 testes e build).
+**Como rodar:** `npm install && npm run dev`. Validação: `npm run validar` (37 testes e build).
 
 **Nada mockado.** Os dois prints são reais e públicos; a prévia do topo é um pedido de exemplo e está escrito "Exemplo" embaixo dela.
 

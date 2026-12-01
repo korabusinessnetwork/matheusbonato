@@ -183,7 +183,8 @@ export const PACOTES_SECAO = {
     'Escopo fechado, prazo fechado, preço a partir de. Clique no pacote e ele já vai preenchido no seu pedido, o valor final sai no diagnóstico, depois de eu entender o tamanho real do projeto.',
   // Controles do carrossel de pacotes (aparece quando os três não cabem lado a lado).
   carrossel: {
-    dica: 'Arraste para o lado ou use as setas',
+    dicaMouse: 'Use as setas para ver os três pacotes',
+    dicaToque: 'Arraste para o lado para ver os três',
     anterior: 'Pacote anterior',
     proximo: 'Próximo pacote',
     posicao: (atual, total) => `${atual} de ${total}`,

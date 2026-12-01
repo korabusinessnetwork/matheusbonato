@@ -23,7 +23,10 @@ export function Pacotes({ pacoteEscolhido, aoEscolher }) {
       {/* Só aparece quando os três não cabem lado a lado: no desktop largo
           não há para onde rolar e os controles somem. */}
       <div className="pacotes__controles" hidden={!carrossel.rolavel}>
-        <p className="pacotes__dica">{textos.dica}</p>
+        <p className="pacotes__dica">
+          <span className="pacotes__dica--mouse">{textos.dicaMouse}</span>
+          <span className="pacotes__dica--toque">{textos.dicaToque}</span>
+        </p>
         <span className="pacotes__posicao" aria-live="polite">
           {textos.posicao(carrossel.atual + 1, PACOTES.length)}
         </span>

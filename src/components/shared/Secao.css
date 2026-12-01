@@ -18,13 +18,13 @@
   display: flex;
   align-items: baseline;
   gap: var(--e-4);
-  margin-bottom: var(--e-6);
+  margin-bottom: var(--e-5);
 }
 
 .secao__numero {
   font-family: var(--fonte-display);
   font-size: var(--t-corpo-g);
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
   line-height: 1;
 }
 
@@ -38,7 +38,7 @@
   font-weight: var(--peso-medio);
   letter-spacing: var(--letra-etiqueta);
   text-transform: uppercase;
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
 }
 
 .secao--escuro .secao__etiqueta {
@@ -60,7 +60,28 @@
 
 .abertura {
   max-width: 48rem;
-  margin-bottom: var(--e-8);
+  margin-bottom: var(--e-7);
+}
+
+/* Com texto de abertura, o título fica à esquerda e o texto à direita no
+   desktop: a largura inteira trabalha e a seção não começa com meia tela vazia. */
+@media (min-width: 60rem) {
+  .abertura--dividida {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--e-8);
+    align-items: start;
+  }
+
+  .abertura--dividida .abertura__titulo {
+    margin-bottom: 0;
+  }
+
+  /* Alinha a primeira linha do texto com a altura da caixa-alta do título. */
+  .abertura--dividida .abertura__texto {
+    padding-top: 0.35em;
+  }
 }
 
 .abertura--larga {
@@ -74,7 +95,7 @@
 .abertura__texto {
   max-width: var(--largura-texto);
   font-size: var(--t-corpo-g);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
 }
 
 .secao--escuro .abertura__texto {

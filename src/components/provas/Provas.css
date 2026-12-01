@@ -29,12 +29,12 @@
   font-size: var(--t-micro);
   letter-spacing: var(--letra-etiqueta);
   text-transform: uppercase;
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
   text-align: right;
 }
 
 .projeto__texto {
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
   font-size: var(--t-pequeno);
   max-width: 38rem;
 }
@@ -57,7 +57,7 @@
 
 .cases__convite {
   max-width: 46rem;
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
 }
 
 .cases__lista {
@@ -80,13 +80,13 @@
   font-size: var(--t-micro);
   letter-spacing: var(--letra-etiqueta);
   text-transform: uppercase;
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
   margin-block: var(--e-2);
 }
 
 .caso__detalhe {
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
 }
 
 @media (min-width: 48rem) {

@@ -28,7 +28,11 @@ export function Secao({ id, numero, etiqueta, tom = 'papel', children, className
 /** Título + texto de abertura da seção, na coluna de leitura. */
 export function AberturaSecao({ id, titulo, texto, largo = false }) {
   return (
-    <Revelar className={`abertura ${largo ? 'abertura--larga' : ''}`.trim()}>
+    <Revelar
+      className={['abertura', largo ? 'abertura--larga' : '', texto ? 'abertura--dividida' : '']
+        .filter(Boolean)
+        .join(' ')}
+    >
       <h2 id={`${id}-titulo`} className="titulo abertura__titulo">
         {titulo}
       </h2>

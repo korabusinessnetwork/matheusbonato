@@ -17,7 +17,7 @@ A página deve parecer feita por um estúdio de design, porque o produto vendido
 | `--cor-papel` | `#23272B` | Fundo base, cinza grafite |
 | `--cor-papel-2` | `#2B3035` | Faixa alternada (Método, Dúvidas) |
 | `--cor-tinta` | `#EEF1EC` | Texto e superfície clara (Garantia, rodapé) |
-| `--cor-tinta-70/45/20/12` | tinta com alfa | Texto secundário, apoio, bordas, fios |
+| `--cor-tinta-78/45/20/12` | tinta com alfa | Texto secundário, apoio, bordas, fios |
 | papel com alfa | `color-mix(in srgb, var(--cor-papel) N%, transparent)` | Texto e fios sobre superfície invertida |
 | `--cor-acento` | `#B8F14A` | **Só o que converte**: CTA, números, ênfase |
 

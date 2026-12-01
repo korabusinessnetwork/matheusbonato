@@ -67,7 +67,7 @@
 
 .pacote__promessa {
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
 }
 
 .pacote--destaque .pacote__promessa,
@@ -78,7 +78,7 @@
 
 .pacote__para {
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
   padding-top: var(--e-4);
   border-top: var(--fio);
 }
@@ -94,7 +94,7 @@
   font-size: var(--t-micro);
   letter-spacing: var(--letra-etiqueta);
   text-transform: uppercase;
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
   margin-bottom: var(--e-2);
 }
 
@@ -114,7 +114,7 @@
   font-size: var(--t-micro);
   letter-spacing: var(--letra-etiqueta);
   text-transform: uppercase;
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
 }
 
 .pacote__preco-valor {
@@ -128,7 +128,7 @@
 
 .pacote__prazo {
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
 }
 
 .pacote__itens {
@@ -144,7 +144,7 @@
   position: relative;
   padding-left: var(--e-5);
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
   line-height: 1.5;
 }
 
@@ -170,7 +170,7 @@
   padding-top: var(--e-4);
   border-top: var(--fio);
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
   max-width: 46rem;
 }
 
@@ -230,7 +230,7 @@
 
 .personalizado__resumo {
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
   max-width: 46rem;
 }
 
@@ -247,7 +247,7 @@
   position: relative;
   padding-left: var(--e-5);
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
   line-height: 1.5;
 }
 
@@ -269,8 +269,8 @@
 }
 
 .personalizado__nota {
-  font-size: var(--t-micro);
-  color: var(--cor-tinta-55);
+  font-size: var(--t-pequeno);
+  color: var(--cor-tinta-65);
   line-height: 1.5;
   text-align: center;
 }

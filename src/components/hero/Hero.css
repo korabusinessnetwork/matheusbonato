@@ -17,7 +17,7 @@
   font-weight: var(--peso-medio);
   letter-spacing: var(--letra-etiqueta);
   text-transform: uppercase;
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
   padding-bottom: var(--e-4);
   margin-bottom: var(--e-6);
   border-bottom: var(--fio);
@@ -42,7 +42,7 @@
 .hero__subtitulo {
   max-width: var(--largura-texto);
   font-size: var(--t-corpo-g);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
 }
 
 .hero__acoes {
@@ -67,7 +67,7 @@
   align-items: center;
   gap: var(--e-2);
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
 }
 
 .hero__selo::before {
@@ -85,7 +85,7 @@
   font-size: var(--t-micro);
   letter-spacing: var(--letra-etiqueta);
   text-transform: uppercase;
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
   writing-mode: vertical-rl;
   display: none;
 }

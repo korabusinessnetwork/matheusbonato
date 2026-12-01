@@ -163,7 +163,7 @@ export const METODO = {
 
 export const PACOTES_SECAO = {
   numero: '04',
-  etiqueta: 'O cardápio',
+  etiqueta: 'Pacotes',
   titulo: 'Escolha o que você precisa.',
   texto:
     'Escopo fechado, prazo fechado, preço a partir de. Clique no pacote e ele já vai preenchido no seu pedido, o valor final sai no diagnóstico, depois de eu entender o tamanho real do projeto.',
@@ -231,7 +231,7 @@ export const PROVAS = {
 
 export const GARANTIA = {
   numero: '06',
-  etiqueta: 'O risco é meu',
+  etiqueta: 'Garantia',
   titulo: 'Se não subir no prazo, você não paga.',
   texto:
     'Prazo é a primeira coisa que agência quebra, então eu coloco meu dinheiro nisso: se o seu site não estiver no ar dentro do prazo que eu fechei na proposta, e o atraso não for por material que ficou parado com você, eu devolvo 100% do que foi pago. Sem discussão e sem letra miúda.',

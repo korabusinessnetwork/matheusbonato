@@ -69,13 +69,13 @@
 }
 
 .rodape__usuario {
-  font-size: var(--t-micro);
+  font-size: var(--t-pequeno);
   /* 70% é o mínimo que passa AA para texto pequeno sobre o rodapé claro. */
   color: color-mix(in srgb, var(--cor-papel) 70%, transparent);
 }
 
 .rodape__lgpd {
-  font-size: var(--t-micro);
+  font-size: var(--t-pequeno);
   color: color-mix(in srgb, var(--cor-papel) 70%, transparent);
   max-width: 46rem;
   line-height: 1.6;

@@ -8,10 +8,10 @@
 :root {
   /* ── Cor ─────────────────────────────────────────────────────────────── */
   --cor-papel: #23272b; /* fundo base, cinza grafite */
-  --cor-papel-2: #2e3439; /* faixa alternada, cartões — ΔE 6 do papel, e tinta-55 ainda passa AA em cima */
+  --cor-papel-2: #2e3439; /* faixa alternada, cartões — ΔE 6 do papel, e tinta-65 passa AA com folga em cima */
   --cor-tinta: #eef1ec; /* texto principal / superfície invertida */
-  --cor-tinta-70: rgba(238, 241, 236, 0.7); /* texto secundário */
-  --cor-tinta-55: rgba(238, 241, 236, 0.55); /* texto de apoio, legendas — 55% é o mínimo que passa AA em corpo pequeno */
+  --cor-tinta-78: rgba(238, 241, 236, 0.78); /* texto secundário */
+  --cor-tinta-65: rgba(238, 241, 236, 0.65); /* texto de apoio, legendas; 55% era o mínimo AA, 65% lê sem esforço no celular */
   --cor-tinta-20: rgba(238, 241, 236, 0.2); /* bordas de campo */
   --cor-tinta-12: rgba(238, 241, 236, 0.12); /* fios do grid (hairlines) */
   --cor-acento: #b8f14a; /* verde cítrico, só para o que converte */
@@ -37,7 +37,7 @@
   --t-corpo-g: clamp(1.06rem, 1rem + 0.42vw, 1.3rem);
   --t-corpo: 1rem;
   --t-pequeno: 0.875rem;
-  --t-micro: 0.75rem;
+  --t-micro: 0.8125rem; /* só versalete de etiqueta e rótulo; texto corrido nunca desce de --t-pequeno */
 
   --peso-normal: 400;
   --peso-medio: 500;
@@ -61,7 +61,7 @@
   --e-8: 4rem;
   --e-9: 6rem;
   --e-10: 8rem;
-  --secao-y: clamp(4.5rem, 2rem + 9vw, 9rem); /* respiro vertical entre seções */
+  --secao-y: clamp(3rem, 1.4rem + 6vw, 6rem); /* respiro vertical entre seções, um terço menor que a v1 */
 
   /* ── Layout ──────────────────────────────────────────────────────────── */
   --largura-max: 78rem;

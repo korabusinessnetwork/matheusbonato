@@ -5,7 +5,7 @@
   border-left: 2px solid var(--cor-acento);
   background: var(--cor-acento-10);
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
 }
 
 .pedido__caixa {
@@ -34,8 +34,8 @@
 }
 
 .formulario__aviso {
-  font-size: var(--t-micro);
-  color: var(--cor-tinta-55);
+  font-size: var(--t-pequeno);
+  color: var(--cor-tinta-65);
   line-height: 1.5;
 }
 

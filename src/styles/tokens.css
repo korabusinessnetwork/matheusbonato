@@ -94,6 +94,20 @@
   --z-barra-fixa: 90;
 }
 
+/* Monitor baixo (1024x768, notebook 1366x768, 1280x720): uns 600px úteis
+   depois das barras do navegador e do Windows. A escala inteira desce um
+   degrau: títulos, texto de destaque e respiros. Celular em pé não entra
+   aqui (exige 40rem de largura). */
+@media (min-width: 40rem) and (max-height: 50rem) {
+  :root {
+    --t-display: clamp(2.25rem, min(1.2rem + 5vw, 8.5vh), 5rem);
+    --t-titulo: clamp(1.75rem, min(1rem + 2.8vw, 5.8vh), 3rem);
+    --t-subtitulo: clamp(1.25rem, 1rem + 0.9vw, 1.6rem);
+    --t-corpo-g: 1rem;
+    --secao-y: clamp(2.5rem, 8vh, 4.5rem);
+  }
+}
+
 /* Movimento é enfeite: quem pediu menos movimento não recebe nenhum. */
 @media (prefers-reduced-motion: reduce) {
   :root {

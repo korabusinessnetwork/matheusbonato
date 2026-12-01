@@ -96,3 +96,11 @@
   opacity: 0.45;
   pointer-events: none;
 }
+
+/* Monitor baixo: o botão grande desce um degrau junto com a escala, mas
+   continua bem acima dos 44px de alvo de toque. */
+@media (min-width: 40rem) and (max-height: 50rem) {
+  .botao--grande {
+    padding: var(--e-4) var(--e-6);
+  }
+}

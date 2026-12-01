@@ -12,14 +12,16 @@ export function Rodape() {
     <footer className="rodape">
       <div className="envelope">
         <div className="rodape__topo">
-          <div>
-            <p className="rodape__frase">{RODAPE.frase}</p>
-            <p className="rodape__chamada">{RODAPE.chamada}</p>
-          </div>
+          <p className="rodape__frase">{RODAPE.frase}</p>
 
-          <Botao href={urlConversaDireta(WHATSAPP_NUMERO)} externo tamanho="grande">
-            {RODAPE.ctaWhatsApp}
-          </Botao>
+          {/* Pergunta e botão juntos, logo abaixo da frase: o olho não precisa
+              atravessar a tela para achar a ação. */}
+          <div className="rodape__acao">
+            <p className="rodape__chamada">{RODAPE.chamada}</p>
+            <Botao href={urlConversaDireta(WHATSAPP_NUMERO)} externo tamanho="grande">
+              {RODAPE.ctaWhatsApp}
+            </Botao>
+          </div>
         </div>
 
         <div className="rodape__base">

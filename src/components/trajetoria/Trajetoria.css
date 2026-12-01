@@ -17,7 +17,7 @@
   font-family: var(--fonte-display);
   font-size: var(--t-subtitulo);
   line-height: 1;
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
   letter-spacing: var(--letra-display);
 }
 
@@ -29,7 +29,7 @@
 }
 
 .marco__texto {
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
   max-width: var(--largura-texto);
 }
 
@@ -55,7 +55,7 @@
   display: block;
   font-size: var(--t-micro);
   letter-spacing: var(--letra-etiqueta);
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
   margin-bottom: var(--e-3);
 }
 
@@ -67,7 +67,7 @@
 
 .oque__item-texto {
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
 }
 
 @media (min-width: 48rem) {

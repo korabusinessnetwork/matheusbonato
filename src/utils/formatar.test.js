@@ -3,6 +3,7 @@ import {
   apenasDigitos,
   formatarTelefoneBR,
   paraFormatoWhatsApp,
+  separarNegrito,
   limitar,
   normalizarEspacos,
 } from './formatar.js'
@@ -67,5 +68,25 @@ describe('limitar', () => {
 describe('normalizarEspacos', () => {
   it('colapsa espaço repetido e limita quebras a duas', () => {
     expect(normalizarEspacos('a   b\n\n\n\nc')).toBe('a b\n\nc')
+  })
+})
+
+describe('separarNegrito', () => {
+  it('separa o rótulo em negrito do valor', () => {
+    expect(separarNegrito('*Nome:* Ana')).toEqual([
+      { texto: 'Nome:', negrito: true },
+      { texto: ' Ana', negrito: false },
+    ])
+  })
+
+  it('linha sem asterisco vira um trecho só', () => {
+    expect(separarNegrito('Pode me chamar por aqui.')).toEqual([
+      { texto: 'Pode me chamar por aqui.', negrito: false },
+    ])
+  })
+
+  it('asterisco solto não vira negrito e linha vazia não gera trecho', () => {
+    expect(separarNegrito('nota 5* de 5')).toEqual([{ texto: 'nota 5* de 5', negrito: false }])
+    expect(separarNegrito('')).toEqual([])
   })
 })

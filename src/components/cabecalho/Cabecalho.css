@@ -42,7 +42,7 @@
 
 .cabecalho__papel {
   font-size: var(--t-micro);
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
   letter-spacing: 0.02em;
 }
 
@@ -55,7 +55,7 @@
 .cabecalho__link {
   position: relative;
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
   text-decoration: none;
   padding-block: var(--e-1);
   transition: color var(--d-rapida) var(--ease-padrao);
@@ -189,7 +189,7 @@
 .menu__numero {
   font-family: var(--fonte-texto);
   font-size: var(--t-micro);
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
   letter-spacing: var(--letra-etiqueta);
 }
 
@@ -217,6 +217,23 @@
   }
 
   .menu {
+    display: none;
+  }
+}
+
+/* Os rótulos do menu são os nomes das seções ("Quem constrói", "Como
+   funciona"), mais longos: nunca quebram em duas linhas. Na faixa entre
+   tablet deitado e desktop largo, o subtítulo da marca sai para dar espaço. */
+.cabecalho__link {
+  white-space: nowrap;
+}
+
+@media (min-width: 60rem) and (max-width: 74.99rem) {
+  .cabecalho__nav {
+    gap: var(--e-4);
+  }
+
+  .cabecalho__papel {
     display: none;
   }
 }

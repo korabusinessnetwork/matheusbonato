@@ -67,7 +67,7 @@
 
 .pacote__promessa {
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
 }
 
 .pacote--destaque .pacote__promessa,
@@ -78,7 +78,7 @@
 
 .pacote__para {
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
   padding-top: var(--e-4);
   border-top: var(--fio);
 }
@@ -94,7 +94,7 @@
   font-size: var(--t-micro);
   letter-spacing: var(--letra-etiqueta);
   text-transform: uppercase;
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
   margin-bottom: var(--e-2);
 }
 
@@ -114,7 +114,7 @@
   font-size: var(--t-micro);
   letter-spacing: var(--letra-etiqueta);
   text-transform: uppercase;
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
 }
 
 .pacote__preco-valor {
@@ -128,7 +128,7 @@
 
 .pacote__prazo {
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
 }
 
 .pacote__itens {
@@ -144,7 +144,7 @@
   position: relative;
   padding-left: var(--e-5);
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
   line-height: 1.5;
 }
 
@@ -170,11 +170,70 @@
   padding-top: var(--e-4);
   border-top: var(--fio);
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-55);
+  color: var(--cor-tinta-65);
   max-width: 46rem;
 }
 
+/* Celular: os três cartões lado a lado, deslizando. A pessoa compara preço
+   arrastando o dedo, em vez de rolar cinco telas para baixo. */
+.pacotes__dica {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin-bottom: var(--e-3);
+  font-size: var(--t-pequeno);
+  color: var(--cor-tinta-65);
+}
+
+.pacotes__dica::after {
+  content: '→';
+  color: var(--cor-acento);
+}
+
+@media (max-width: 45.99rem) {
+  .pacotes {
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    gap: var(--e-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margem-lateral);
+    margin-inline: calc(-1 * var(--margem-lateral));
+    padding-inline: var(--margem-lateral);
+    padding-bottom: var(--e-3);
+    scrollbar-width: thin;
+  }
+
+  .pacote {
+    scroll-snap-align: start;
+    gap: var(--e-4);
+    padding: var(--e-5) var(--e-4) var(--e-4);
+  }
+
+  /* No celular a faixa do plano próprio fica no essencial: título, resumo e
+     botão. Os três itens repetem o que o resumo já diz. */
+  .personalizado {
+    padding: var(--e-5) var(--e-4);
+    gap: var(--e-4);
+  }
+
+  /* Seletor composto de propósito: a regra base de .personalizado__itens vem
+     depois no arquivo e, com o mesmo peso, venceria esta. */
+  .personalizado .personalizado__itens {
+    display: none;
+  }
+
+  .primeiro-case {
+    padding: var(--e-5) var(--e-4);
+  }
+}
+
 @media (min-width: 46rem) {
+  .pacotes__dica {
+    display: none;
+  }
+
   .pacotes {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -230,7 +289,7 @@
 
 .personalizado__resumo {
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
   max-width: 46rem;
 }
 
@@ -247,7 +306,7 @@
   position: relative;
   padding-left: var(--e-5);
   font-size: var(--t-pequeno);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
   line-height: 1.5;
 }
 
@@ -269,8 +328,8 @@
 }
 
 .personalizado__nota {
-  font-size: var(--t-micro);
-  color: var(--cor-tinta-55);
+  font-size: var(--t-pequeno);
+  color: var(--cor-tinta-65);
   line-height: 1.5;
   text-align: center;
 }
@@ -280,5 +339,49 @@
     grid-template-columns: 1fr minmax(16rem, 20rem);
     gap: var(--e-6);
     align-items: center;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Convite de primeiro case: honesto, junto da oferta, enquanto não
+   houver case real para mostrar em Provas.
+   ------------------------------------------------------------------ */
+
+.primeiro-case {
+  display: grid;
+  gap: var(--e-4);
+  margin-top: var(--e-5);
+  padding: var(--e-5);
+  border: var(--fio-forte);
+  border-left: 2px solid var(--cor-acento);
+}
+
+.primeiro-case__etiqueta {
+  display: block;
+  font-size: var(--t-micro);
+  letter-spacing: var(--letra-etiqueta);
+  text-transform: uppercase;
+  color: var(--cor-tinta-65);
+  margin-bottom: var(--e-2);
+}
+
+.primeiro-case__titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--t-subtitulo);
+  letter-spacing: var(--letra-display);
+  margin-bottom: var(--e-2);
+}
+
+.primeiro-case__texto {
+  font-size: var(--t-pequeno);
+  color: var(--cor-tinta-78);
+  max-width: 46rem;
+}
+
+@media (min-width: 60rem) {
+  .primeiro-case {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--e-7);
   }
 }

@@ -7,6 +7,16 @@
  *     Enquanto estiver o número de exemplo, o botão abre uma conversa vazia.
  */
 
+import {
+  TRAJETORIA,
+  METODO,
+  PACOTES_SECAO,
+  PROVAS,
+  GARANTIA,
+  DUVIDAS,
+  PEDIDO,
+} from './conteudo.js'
+
 const NUMERO_EXEMPLO = '5544999998888'
 
 export const WHATSAPP_NUMERO =
@@ -30,13 +40,17 @@ export const MARCA = {
   ],
 }
 
-/** Seções do menu. A ordem aqui é a ordem do menu e do scroll-spy. */
+/**
+ * Seções do menu. A ordem aqui é a ordem do menu e do scroll-spy.
+ * O rótulo vem da etiqueta da própria seção: quem clica em "Como funciona"
+ * cai numa seção chamada "Como funciona", nunca num nome diferente.
+ */
 export const SECOES = [
-  { id: 'trajetoria', rotulo: 'Trajetória' },
-  { id: 'metodo', rotulo: 'Método' },
-  { id: 'pacotes', rotulo: 'Pacotes' },
-  { id: 'provas', rotulo: 'Provas' },
-  { id: 'garantia', rotulo: 'Garantia' },
-  { id: 'duvidas', rotulo: 'Dúvidas' },
-  { id: 'pedido', rotulo: 'Fazer pedido' },
+  { id: 'trajetoria', rotulo: TRAJETORIA.etiqueta },
+  { id: 'metodo', rotulo: METODO.etiqueta },
+  { id: 'pacotes', rotulo: PACOTES_SECAO.etiqueta },
+  { id: 'provas', rotulo: PROVAS.etiqueta },
+  { id: 'garantia', rotulo: GARANTIA.etiqueta },
+  { id: 'duvidas', rotulo: DUVIDAS.etiqueta },
+  { id: 'pedido', rotulo: PEDIDO.etiqueta },
 ]

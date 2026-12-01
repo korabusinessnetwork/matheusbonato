@@ -65,7 +65,7 @@
   padding-bottom: var(--e-5);
   padding-right: var(--e-6);
   max-width: var(--largura-texto);
-  color: var(--cor-tinta-70);
+  color: var(--cor-tinta-78);
   animation: resposta-abre var(--d-media) var(--ease-saida);
 }
 

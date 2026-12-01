@@ -16,8 +16,14 @@
   font-size: var(--t-titulo);
   line-height: var(--altura-titulo);
   letter-spacing: var(--letra-display);
-  max-width: 18ch;
-  margin-bottom: var(--e-4);
+  max-width: 22ch;
+}
+
+.rodape__acao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3) var(--e-5);
 }
 
 .rodape__chamada {
@@ -29,7 +35,6 @@
   --fundo: var(--cor-papel);
   --frente: var(--cor-tinta);
   --borda: var(--cor-papel);
-  justify-self: start;
 }
 
 .rodape__base {
@@ -69,22 +74,16 @@
 }
 
 .rodape__usuario {
-  font-size: var(--t-micro);
+  font-size: var(--t-pequeno);
   /* 70% é o mínimo que passa AA para texto pequeno sobre o rodapé claro. */
   color: color-mix(in srgb, var(--cor-papel) 70%, transparent);
 }
 
 .rodape__lgpd {
-  font-size: var(--t-micro);
+  font-size: var(--t-pequeno);
   color: color-mix(in srgb, var(--cor-papel) 70%, transparent);
   max-width: 46rem;
   line-height: 1.6;
 }
 
-@media (min-width: 52rem) {
-  .rodape__topo {
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: var(--e-8);
-  }
-}
+

@@ -16,6 +16,20 @@ export const HERO = {
     'A maioria dos sites é um cartão de visita caro: bonito, parado e mudo. Eu projeto site e landing page como produto, com funil, prova e medição, e o caminho termina sempre no mesmo lugar: uma conversa no seu WhatsApp.',
   ctaPrimario: 'Fazer meu pedido',
   ctaSecundario: 'Ver os pacotes',
+  // Prévia ao lado do título: o pedido que o formulário monta. É EXEMPLO e a
+  // legenda diz isso; não é cliente, não é depoimento.
+  previa: {
+    rotulo: 'Pedido montado pela página',
+    legenda: 'Exemplo. A sua mensagem sai do que você responder no formulário, pronta pra enviar.',
+    pedido: {
+      nome: 'Ana',
+      negocio: '@doceriadaana',
+      pacote: 'landing-page',
+      objetivo: 'vender',
+      prazo: 'quinze',
+      orcamento: 'de-200',
+    },
+  },
   selos: [
     'No ar em até 7 dias',
     'Uma pessoa só, do briefing ao deploy',
@@ -163,10 +177,19 @@ export const METODO = {
 
 export const PACOTES_SECAO = {
   numero: '04',
-  etiqueta: 'O cardápio',
+  etiqueta: 'Pacotes',
   titulo: 'Escolha o que você precisa.',
   texto:
     'Escopo fechado, prazo fechado, preço a partir de. Clique no pacote e ele já vai preenchido no seu pedido, o valor final sai no diagnóstico, depois de eu entender o tamanho real do projeto.',
+  dicaDeslizar: 'Deslize para o lado e compare os três',
+  // Fica junto da oferta enquanto não houver case real (PROVAS.cases.lista vazia).
+  primeiroCase: {
+    etiqueta: 'Vagas de primeiro case',
+    titulo: 'Quer ser um dos primeiros cases?',
+    texto:
+      'Estou documentando os primeiros cases com número, print e nome de cliente, não com depoimento genérico. Quem fecha agora entra nessa lista: entrega com prioridade e condição especial em troca do case documentado.',
+    botao: 'Quero entrar nessa lista',
+  },
   rodape:
     'Todos os pacotes incluem: domínio configurado, hospedagem rápida, versão mobile, duas rodadas de ajuste e o código sendo seu no fim.',
   // A saída para quem não se encaixa em nenhum dos três. Sem esta faixa, essa
@@ -199,6 +222,22 @@ export const PROVAS = {
       tipo: 'PDV e operação de restaurante',
       texto:
         'Ponto de venda com emissão fiscal brasileira, controle de estoque por unidade de medida, integração de pagamento e relatórios. Dinheiro real passando, fisco no meio do caminho.',
+      // Prints reais, tirados das páginas públicas em 01/12/2026. Projeto sem
+      // print fica só com texto: nunca tela inventada.
+      imagens: [
+        {
+          src: '/provas/kora-site.jpg',
+          alt: 'Página de venda do Kora em kora.codes, com o título PDV, comandas, estoque e nota fiscal num sistema só',
+          legenda: 'O site de venda, no ar em kora.codes',
+          endereco: 'kora.codes',
+        },
+        {
+          src: '/provas/kora-pdv-demo.jpg',
+          alt: 'Frente de caixa do Kora com cardápio em cartões e a comanda da mesa 12 aberta, pronta para cobrar com Pix',
+          legenda: 'A frente de caixa, na demonstração pública (dados fictícios)',
+          endereco: 'kora.codes/demo',
+        },
+      ],
     },
     {
       nome: 'Kora AI',
@@ -211,6 +250,14 @@ export const PROVAS = {
       tipo: 'Operação e marca',
       texto:
         'Projeto de operação e presença digital de cafeteria, do sistema interno à forma como a marca se apresenta pra quem chega.',
+      imagens: [
+        {
+          src: '/provas/casa-coffee-colab.jpg',
+          alt: 'Página inicial do Casa Coffee Colab, com foto do salão e o título Slow coffee. Good food. Better days.',
+          legenda: 'O site da cafeteria, no ar em casacoffeecolab.com.br',
+          endereco: 'casacoffeecolab.com.br',
+        },
+      ],
     },
     {
       nome: 'Atmosfera Viral',
@@ -222,16 +269,16 @@ export const PROVAS = {
   cases: {
     titulo: 'Cases de cliente',
     // >>> TODO MATHEUS: quando tiver os prints e números, preencha a lista abaixo.
-    //     Formato: { cliente, resultado, detalhe }. Vazia = a UI mostra o convite honesto.
+    //     Formato: { cliente, resultado, detalhe }.
+    // Vazia = a seção de provas não mostra nada aqui e o convite de primeiro
+    // case aparece junto dos pacotes (PACOTES_SECAO.primeiroCase).
     lista: [],
-    convite:
-      'Estou montando esta seção com número, print e nome de cliente, não com depoimento genérico. Se você fechar comigo agora, entra nela: entrego com prioridade e combinamos condição especial em troca do case documentado.',
   },
 }
 
 export const GARANTIA = {
   numero: '06',
-  etiqueta: 'O risco é meu',
+  etiqueta: 'Garantia',
   titulo: 'Se não subir no prazo, você não paga.',
   texto:
     'Prazo é a primeira coisa que agência quebra, então eu coloco meu dinheiro nisso: se o seu site não estiver no ar dentro do prazo que eu fechei na proposta, e o atraso não for por material que ficou parado com você, eu devolvo 100% do que foi pago. Sem discussão e sem letra miúda.',
@@ -302,6 +349,15 @@ export const PEDIDO = {
   // Urgência real, não fabricada. >>> TODO MATHEUS: mantenha só se for verdade.
   escassez:
     'Eu toco 3 projetos por vez pra não atrasar ninguém. Quando a fila enche, o próximo prazo já entra pro mês seguinte.',
+  // Os campos opcionais ficam recolhidos: quem tem pressa manda com quatro
+  // respostas, quem quer adiantar abre e completa.
+  maisDetalhes: 'Quer adiantar detalhes? Negócio, prazo, orçamento e projeto',
+  maisDetalhesNota: 'opcional',
+  previa: {
+    rotulo: 'Sua mensagem, montada ao vivo',
+    legenda: 'É exatamente isto que vai no WhatsApp. Você ainda pode editar antes de enviar.',
+    verNoCelular: 'Ver a mensagem antes de enviar',
+  },
   botao: 'Enviar pedido no WhatsApp',
   botaoCarregando: 'Abrindo o WhatsApp…',
   aviso:

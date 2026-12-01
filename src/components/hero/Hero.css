@@ -3,8 +3,9 @@
   min-height: 100svh;
   display: flex;
   align-items: flex-end;
-  padding-top: calc(var(--altura-cabecalho) + var(--e-8));
-  padding-bottom: var(--e-8);
+  /* No celular o topo é enxuto: o botão principal precisa caber na primeira tela. */
+  padding-top: calc(var(--altura-cabecalho) + var(--e-5));
+  padding-bottom: var(--e-7);
   overflow: hidden;
 }
 
@@ -18,30 +19,34 @@
   letter-spacing: var(--letra-etiqueta);
   text-transform: uppercase;
   color: var(--cor-tinta-65);
-  padding-bottom: var(--e-4);
-  margin-bottom: var(--e-6);
+  padding-bottom: var(--e-3);
+  margin-bottom: var(--e-4);
   border-bottom: var(--fio);
   animation: sobe var(--d-lenta) var(--ease-saida) backwards;
 }
 
 .hero__titulo {
-  margin-bottom: var(--e-7);
+  margin-bottom: var(--e-5);
   animation: sobe var(--d-lenta) var(--ease-saida) 90ms backwards;
 }
 
-/* Título e subtítulo dividem a linha no desktop: o olho lê a promessa,
-   depois desce pro detalhe, sem precisar rolar. */
 .hero__base {
   display: grid;
   gap: var(--e-6);
-  padding-top: var(--e-6);
+  padding-top: var(--e-4);
   border-top: var(--fio);
   animation: sobe var(--d-lenta) var(--ease-saida) 180ms backwards;
 }
 
+.hero__fala {
+  display: grid;
+  gap: var(--e-5);
+  align-content: start;
+}
+
 .hero__subtitulo {
   max-width: var(--largura-texto);
-  font-size: var(--t-corpo-g);
+  font-size: var(--t-corpo);
   color: var(--cor-tinta-78);
 }
 
@@ -49,7 +54,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--e-3);
-  align-content: start;
 }
 
 .hero__selos {
@@ -58,8 +62,6 @@
   gap: var(--e-2) var(--e-5);
   list-style: none;
   padding: 0;
-  margin-top: var(--e-6);
-  animation: sobe var(--d-lenta) var(--ease-saida) 260ms backwards;
 }
 
 .hero__selo {
@@ -74,31 +76,12 @@
   content: '';
   width: 5px;
   height: 5px;
-  background: var(--cor-tinta-20);
+  background: var(--cor-tinta-65);
   flex-shrink: 0;
 }
 
-.hero__rolar {
-  position: absolute;
-  right: var(--margem-lateral);
-  bottom: var(--e-8);
-  font-size: var(--t-micro);
-  letter-spacing: var(--letra-etiqueta);
-  text-transform: uppercase;
-  color: var(--cor-tinta-65);
-  writing-mode: vertical-rl;
+.hero__previa {
   display: none;
-}
-
-.hero__rolar::after {
-  content: '';
-  display: block;
-  width: 1px;
-  height: var(--e-6);
-  margin: var(--e-3) auto 0;
-  background: var(--cor-tinta-20);
-  animation: fio-desce 2.4s var(--ease-padrao) infinite;
-  transform-origin: top;
 }
 
 @keyframes sobe {
@@ -108,39 +91,56 @@
   }
 }
 
-@keyframes fio-desce {
-  0%,
-  100% {
-    transform: scaleY(0.3);
-    opacity: 0.4;
-  }
-  50% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero__etiqueta,
   .hero__titulo,
-  .hero__base,
-  .hero__selos {
-    animation: none;
-  }
-
-  .hero__rolar::after {
+  .hero__base {
     animation: none;
   }
 }
 
-@media (min-width: 60rem) {
-  .hero__base {
-    grid-template-columns: 1fr auto;
-    align-items: start;
-    gap: var(--e-8);
+@media (min-width: 40rem) {
+  .hero {
+    padding-top: calc(var(--altura-cabecalho) + var(--e-7));
   }
 
-  .hero__rolar {
-    display: block;
+  .hero__etiqueta {
+    margin-bottom: var(--e-6);
+  }
+
+  .hero__titulo {
+    margin-bottom: var(--e-6);
+  }
+
+  .hero__base {
+    padding-top: var(--e-6);
+  }
+
+  .hero__subtitulo {
+    font-size: var(--t-corpo-g);
+  }
+}
+
+/* Desktop: a fala à esquerda, a prévia do pedido à direita. O olho lê a
+   promessa e vê, ao lado, a mensagem que ela vira. */
+@media (min-width: 60rem) {
+  .hero__base {
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
+    gap: var(--e-8);
+    align-items: start;
+  }
+
+  .hero {
+    padding-top: calc(var(--altura-cabecalho) + var(--e-5));
+    padding-bottom: var(--e-6);
+  }
+
+  .hero__base {
+    padding-top: var(--e-5);
+  }
+
+  .hero__previa {
+    display: flex;
+    justify-self: end;
   }
 }

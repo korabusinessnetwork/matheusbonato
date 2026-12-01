@@ -49,3 +49,22 @@ export function normalizarEspacos(texto) {
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 }
+
+/**
+ * Quebra uma linha da mensagem do WhatsApp em trechos normais e em negrito,
+ * do jeito que o próprio WhatsApp mostra o `*texto*`. Devolve dados, nunca
+ * HTML: quem desenha é o componente, sem innerHTML.
+ */
+export function separarNegrito(linha) {
+  const texto = String(linha ?? '')
+  const partes = []
+  const padrao = /\*([^*\n]+)\*/g
+  let inicio = 0
+  for (const achado of texto.matchAll(padrao)) {
+    if (achado.index > inicio) partes.push({ texto: texto.slice(inicio, achado.index), negrito: false })
+    partes.push({ texto: achado[1], negrito: true })
+    inicio = achado.index + achado[0].length
+  }
+  if (inicio < texto.length) partes.push({ texto: texto.slice(inicio), negrito: false })
+  return partes
+}

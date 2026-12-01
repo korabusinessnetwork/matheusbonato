@@ -1,0 +1,81 @@
+.previa {
+  display: flex;
+  flex-direction: column;
+  border: var(--fio-forte);
+  background: var(--cor-papel-2);
+  max-width: 26rem;
+  width: 100%;
+}
+
+.previa__barra {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: var(--e-3) var(--e-4);
+  border-bottom: var(--fio);
+}
+
+.previa__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  background: var(--cor-acento);
+  color: var(--cor-papel);
+  font-family: var(--fonte-display);
+  font-size: var(--t-corpo-g);
+}
+
+.previa__contato {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.previa__nome {
+  font-size: var(--t-pequeno);
+  font-weight: var(--peso-medio);
+}
+
+.previa__status {
+  font-size: var(--t-micro);
+  color: var(--cor-tinta-65);
+}
+
+.previa__conversa {
+  padding: var(--e-4);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* O balão é da pessoa que envia: fica à direita, na cor do acento suave. */
+.previa__balao {
+  max-width: 92%;
+  padding: var(--e-3) var(--e-4);
+  background: var(--cor-acento-10);
+  border: 1px solid color-mix(in srgb, var(--cor-acento) 35%, transparent);
+  font-size: var(--t-pequeno);
+  line-height: 1.45;
+  color: var(--cor-tinta);
+  overflow-wrap: anywhere;
+}
+
+.previa__linha {
+  display: block;
+}
+
+.previa__linha--vazia {
+  height: 0.6em;
+}
+
+.previa__balao strong {
+  font-weight: var(--peso-forte);
+}
+
+.previa__legenda {
+  padding: var(--e-3) var(--e-4);
+  border-top: var(--fio);
+  font-size: var(--t-pequeno);
+  color: var(--cor-tinta-65);
+}

@@ -16,6 +16,20 @@ export const HERO = {
     'A maioria dos sites é um cartão de visita caro: bonito, parado e mudo. Eu projeto site e landing page como produto, com funil, prova e medição, e o caminho termina sempre no mesmo lugar: uma conversa no seu WhatsApp.',
   ctaPrimario: 'Fazer meu pedido',
   ctaSecundario: 'Ver os pacotes',
+  // Prévia ao lado do título: o pedido que o formulário monta. É EXEMPLO e a
+  // legenda diz isso; não é cliente, não é depoimento.
+  previa: {
+    rotulo: 'Pedido montado pela página',
+    legenda: 'Exemplo. A sua mensagem sai do que você responder no formulário, pronta pra enviar.',
+    pedido: {
+      nome: 'Ana',
+      negocio: '@doceriadaana',
+      pacote: 'landing-page',
+      objetivo: 'vender',
+      prazo: 'quinze',
+      orcamento: 'de-200',
+    },
+  },
   selos: [
     'No ar em até 7 dias',
     'Uma pessoa só, do briefing ao deploy',

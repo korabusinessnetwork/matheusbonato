@@ -237,3 +237,15 @@
     display: none;
   }
 }
+
+/* Computador com tela estreita: sem a barra fixa de baixo (BarraFixa.css), o
+   botão "Fazer pedido" aparece no cabeçalho, ao lado do menu. */
+@media (hover: hover) and (pointer: fine) and (max-width: 59.99rem) {
+  .cabecalho__acao {
+    display: flex;
+  }
+
+  .cabecalho__papel {
+    display: none;
+  }
+}

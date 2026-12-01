@@ -514,3 +514,56 @@
     line-height: 1.4;
   }
 }
+
+/* Monitor baixo, cartão deitado: um pacote por vez, largo, com a ponta do
+   próximo aparecendo. Nome, preço e botão à esquerda; para quem e o que
+   inclui à direita. O cartão fica com metade da altura e cabe inteiro na
+   tela mesmo com o Windows em 125% (uns 480px úteis). */
+@media (min-width: 46rem) and (max-height: 50rem) {
+  .pacotes {
+    grid-auto-columns: 86%;
+  }
+
+  .pacote {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-areas:
+      'cabeca para'
+      'preco  itens'
+      'botao  itens';
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--e-6);
+    row-gap: var(--e-2);
+    align-items: start;
+    padding-block: var(--e-3);
+  }
+
+  .pacote__para-rotulo {
+    margin-bottom: 0;
+  }
+
+  .pacote__cabeca {
+    grid-area: cabeca;
+  }
+
+  .pacote__para {
+    grid-area: para;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .pacote__preco {
+    grid-area: preco;
+  }
+
+  .pacote__itens {
+    grid-area: itens;
+    margin: 0;
+    gap: 2px;
+  }
+
+  .pacote > .botao {
+    grid-area: botao;
+    align-self: end;
+  }
+}

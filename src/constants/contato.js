@@ -35,7 +35,7 @@ export const MARCA = {
   //     pessoal numa página pública é decisão sua, não minha. Se quiser usar
   //     um, prefira um endereço do seu domínio.
   redes: [
-    { rotulo: 'Instagram', url: 'https://instagram.com/matheusbonato', usuario: '@matheusbonato' },
+    { rotulo: 'Instagram', url: 'https://instagram.com/mathbonato', usuario: '@mathbonato' },
     { rotulo: 'E-mail', url: '', usuario: 'contato@seudominio.com.br' },
   ],
 }

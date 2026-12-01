@@ -115,12 +115,21 @@
 .print__barra {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: var(--e-2) var(--e-3);
+  gap: var(--e-3);
+  min-height: 2.75rem; /* 44px: alvo de toque, a barra é clicável */
+  padding: var(--e-1) var(--e-2) var(--e-1) var(--e-3);
   border-bottom: var(--fio);
+  color: inherit;
+  text-decoration: none;
 }
 
-.print__barra i {
+.print__bolinhas {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.print__bolinhas i {
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -128,9 +137,50 @@
 }
 
 .print__endereco {
-  margin-left: var(--e-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: var(--t-micro);
   color: var(--cor-tinta-65);
+}
+
+/* O botão da barra: contorno neutro, não compete com o botão de pedido. */
+.print__abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: var(--e-1) var(--e-3);
+  border: var(--fio-forte);
+  font-size: var(--t-pequeno);
+  font-weight: var(--peso-medio);
+  color: var(--cor-tinta);
+  white-space: nowrap;
+  transition:
+    background-color var(--d-rapida) var(--ease-padrao),
+    color var(--d-rapida) var(--ease-padrao),
+    border-color var(--d-rapida) var(--ease-padrao);
+}
+
+.print__abrir::after {
+  content: '↗';
+}
+
+.print__barra--link:hover .print__abrir,
+.print__barra--link:focus-visible .print__abrir {
+  background: var(--cor-tinta);
+  border-color: var(--cor-tinta);
+  color: var(--cor-papel);
+}
+
+.print__barra--link:hover .print__endereco {
+  color: var(--cor-tinta);
+}
+
+.print__barra--link:focus-visible {
+  outline-offset: -2px;
 }
 
 .print__imagem {

@@ -3,6 +3,7 @@ import { PACOTES, PACOTE_PERSONALIZADO, formatarPreco } from '../../constants/pa
 import { Secao, AberturaSecao } from '../shared/Secao.jsx'
 import { Revelar } from '../shared/Revelar.jsx'
 import { Botao } from '../shared/Botao.jsx'
+import { useCarrossel } from '../../hooks/useCarrossel.js'
 import './Pacotes.css'
 
 /**
@@ -12,16 +13,48 @@ import './Pacotes.css'
 export function Pacotes({ pacoteEscolhido, aoEscolher }) {
   const personalizado = PACOTES_SECAO.personalizado
   const montandoOSeu = pacoteEscolhido === PACOTE_PERSONALIZADO.id
+  const textos = PACOTES_SECAO.carrossel
+  const carrossel = useCarrossel(PACOTES.length)
 
   return (
     <Secao id="pacotes" numero={PACOTES_SECAO.numero} etiqueta={PACOTES_SECAO.etiqueta}>
       <AberturaSecao id="pacotes" titulo={PACOTES_SECAO.titulo} texto={PACOTES_SECAO.texto} />
 
-      <p className="pacotes__dica" aria-hidden="true">
-        {PACOTES_SECAO.dicaDeslizar}
-      </p>
+      {/* Só aparece quando os três não cabem lado a lado: no desktop largo
+          não há para onde rolar e os controles somem. */}
+      <div className="pacotes__controles" hidden={!carrossel.rolavel}>
+        <p className="pacotes__dica">
+          <span className="pacotes__dica--mouse">{textos.dicaMouse}</span>
+          <span className="pacotes__dica--toque">{textos.dicaToque}</span>
+        </p>
+        <span className="pacotes__posicao" aria-live="polite">
+          {textos.posicao(carrossel.atual + 1, PACOTES.length)}
+        </span>
+        <div className="pacotes__setas">
+          <button
+            type="button"
+            className="pacotes__seta"
+            onClick={carrossel.voltar}
+            disabled={!carrossel.podeVoltar}
+            aria-controls="lista-pacotes"
+            aria-label={textos.anterior}
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+          <button
+            type="button"
+            className="pacotes__seta"
+            onClick={carrossel.avancar}
+            disabled={!carrossel.podeAvancar}
+            aria-controls="lista-pacotes"
+            aria-label={textos.proximo}
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
 
-      <ul className="pacotes" aria-label="Pacotes">
+      <ul id="lista-pacotes" className="pacotes" aria-label="Pacotes" ref={carrossel.trilho}>
         {PACOTES.map((pacote, indice) => {
           const escolhido = pacoteEscolhido === pacote.id
           return (
@@ -78,9 +111,7 @@ export function Pacotes({ pacoteEscolhido, aoEscolher }) {
         de cartões de propósito: não é um quarto pacote com preço de tabela, é
         o convite a montar o próprio escopo no formulário lá embaixo.
       */}
-      <Revelar
-        className={`personalizado ${montandoOSeu ? 'personalizado--escolhido' : ''}`.trim()}
-      >
+      <Revelar className={`personalizado ${montandoOSeu ? 'personalizado--escolhido' : ''}`.trim()}>
         <div className="personalizado__texto">
           <span className="personalizado__etiqueta">{personalizado.etiqueta}</span>
           <h3 className="personalizado__titulo">{personalizado.titulo}</h3>

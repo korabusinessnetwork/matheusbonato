@@ -174,39 +174,134 @@
   max-width: 46rem;
 }
 
-/* Celular: os três cartões lado a lado, deslizando. A pessoa compara preço
-   arrastando o dedo, em vez de rolar cinco telas para baixo. */
-.pacotes__dica {
+/* Carrossel em todas as larguras: os três cartões numa fila que anda de
+   lado. Quem usa mouse anda pelas setas; quem usa o dedo arrasta, e as
+   setas somem (no toque elas só disputariam espaço com o gesto). A regra é
+   o jeito de usar, não a largura: celular em modo computador continua
+   sendo toque. */
+.pacotes__controles {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--e-2);
-  margin-bottom: var(--e-3);
+  gap: var(--e-3);
+  margin-bottom: var(--e-4);
+}
+
+.pacotes__controles[hidden] {
+  display: none;
+}
+
+.pacotes__dica {
   font-size: var(--t-pequeno);
   color: var(--cor-tinta-65);
 }
 
-.pacotes__dica::after {
-  content: '→';
-  color: var(--cor-acento);
+.pacotes__posicao {
+  margin-left: auto;
+  font-size: var(--t-pequeno);
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-tinta-65);
+}
+
+.pacotes__setas {
+  display: flex;
+  gap: var(--e-2);
+}
+
+.pacotes__seta {
+  display: grid;
+  place-items: center;
+  width: 2.75rem; /* 44px, alvo de toque */
+  height: 2.75rem;
+  padding: 0;
+  background: transparent;
+  border: var(--fio-forte);
+  border-radius: var(--raio-0);
+  color: var(--cor-tinta);
+  font-size: var(--t-corpo-g);
+  line-height: 1;
+  transition:
+    background-color var(--d-rapida) var(--ease-padrao),
+    color var(--d-rapida) var(--ease-padrao),
+    border-color var(--d-rapida) var(--ease-padrao);
+}
+
+/* Só com mouse: no toque o :hover fica grudado depois do toque e a seta
+   parece apertada. */
+@media (hover: hover) {
+  .pacotes__seta:hover:not(:disabled) {
+    background: var(--cor-tinta);
+    border-color: var(--cor-tinta);
+    color: var(--cor-papel);
+  }
+}
+
+.pacotes__seta:active:not(:disabled) {
+  background: var(--cor-tinta-12);
+}
+
+/* No fim da fila a seta não some (o layout não pula), só apaga. */
+.pacotes__seta:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+/* Mouse: setas e a dica das setas. Toque: só a dica de arrastar. */
+.pacotes__dica--toque {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .pacotes__setas,
+  .pacotes__dica--mouse {
+    display: none;
+  }
+
+  .pacotes__dica--toque {
+    display: inline;
+  }
+}
+
+.pacotes {
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;
+  gap: var(--e-3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margem-lateral);
+  margin-inline: calc(-1 * var(--margem-lateral));
+  padding-inline: var(--margem-lateral);
+  padding-bottom: var(--e-3);
+  scrollbar-width: thin;
+}
+
+.pacote {
+  scroll-snap-align: start;
+}
+
+/* Telas médias e grandes: dois cartões e um pedaço do terceiro à vista, o
+   pedaço avisa que tem mais para o lado. */
+@media (min-width: 46rem) {
+  /* Aqui a fila fica dentro da coluna de texto: o cartão que sai pela
+     esquerda é cortado na mesma linha onde começam os títulos. */
+  .pacotes {
+    grid-auto-columns: 44%;
+    gap: var(--e-4);
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+
+@media (min-width: 68rem) {
+  .pacotes {
+    grid-auto-columns: 40%;
+  }
 }
 
 @media (max-width: 45.99rem) {
-  .pacotes {
-    grid-auto-flow: column;
-    grid-auto-columns: 86%;
-    gap: var(--e-3);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--margem-lateral);
-    margin-inline: calc(-1 * var(--margem-lateral));
-    padding-inline: var(--margem-lateral);
-    padding-bottom: var(--e-3);
-    scrollbar-width: thin;
-  }
-
   .pacote {
-    scroll-snap-align: start;
     gap: var(--e-4);
     padding: var(--e-5) var(--e-4) var(--e-4);
   }
@@ -226,23 +321,6 @@
 
   .primeiro-case {
     padding: var(--e-5) var(--e-4);
-  }
-}
-
-@media (min-width: 46rem) {
-  .pacotes__dica {
-    display: none;
-  }
-
-  .pacotes {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 68rem) {
-  .pacotes {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--e-4);
   }
 }
 

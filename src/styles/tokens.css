@@ -33,8 +33,12 @@
   --fonte-texto: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   /* Escala fluida: o mesmo token serve mobile e desktop. */
-  --t-display: clamp(2.75rem, 1.4rem + 6.6vw, 6.5rem);
-  --t-titulo: clamp(2rem, 1.15rem + 3.6vw, 3.75rem);
+  /* Escala fluida pela largura E pela altura: min() fica com o menor dos dois.
+     Monitor baixo (1024x768, notebook 1366x768) tem uns 600px úteis depois
+     das barras do navegador e do Windows; só a largura deixava o título
+     tão grande que o botão principal saía da primeira tela. */
+  --t-display: clamp(2.75rem, min(1.4rem + 6.6vw, 11vh), 6.5rem);
+  --t-titulo: clamp(2rem, min(1.15rem + 3.6vw, 7.5vh), 3.75rem);
   --t-subtitulo: clamp(1.4rem, 1.1rem + 1.4vw, 2rem);
   --t-corpo-g: clamp(1.06rem, 1rem + 0.42vw, 1.3rem);
   --t-corpo: 1rem;
@@ -63,7 +67,7 @@
   --e-8: 4rem;
   --e-9: 6rem;
   --e-10: 8rem;
-  --secao-y: clamp(3rem, 1.4rem + 6vw, 6rem); /* respiro vertical entre seções, um terço menor que a v1 */
+  --secao-y: clamp(3rem, min(1.4rem + 6vw, 10vh), 6rem); /* respiro entre seções, também limitado pela altura */
 
   /* ── Layout ──────────────────────────────────────────────────────────── */
   --largura-max: 78rem;

@@ -101,3 +101,19 @@
 .secao--escuro .abertura__texto {
   color: color-mix(in srgb, var(--cor-papel) 75%, transparent);
 }
+
+/* Monitor baixo: a abertura de cada seção (título e texto) ocupa menos
+   altura, para o conteúdo da seção aparecer junto na mesma tela. */
+@media (min-width: 40rem) and (max-height: 50rem) {
+  .secao__topo {
+    margin-bottom: var(--e-4);
+  }
+
+  .abertura {
+    margin-bottom: var(--e-6);
+  }
+
+  .abertura__texto {
+    font-size: var(--t-corpo);
+  }
+}
